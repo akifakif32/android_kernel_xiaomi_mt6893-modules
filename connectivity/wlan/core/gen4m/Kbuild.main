@@ -189,10 +189,10 @@ ccflags-y += $(call cc-disable-warning, attribute-warning)
 # because some of common part code is surrounded with this flag
 ccflags-y += -DLINUX
 
-#ifdef OPLUS_FEATURE_CONN_POWER_MONITOR
+ifdef OPLUS_FEATURE_CONN_POWER_MONITOR
 #CONNECTIVITY.WIFI.HARDWARE.POWER, 2022/06/30, add for mtk connectivity power monitor
 ccflags-y += -DOPLUS_FEATURE_CONN_POWER_MONITOR
-#endif /* OPLUS_FEATURE_CONN_POWER_MONITOR */
+endif # OPLUS_FEATURE_CONN_POWER_MONITOR
 
 # -----------------------------------------------------------------------------
 # Project Setting
@@ -4478,10 +4478,10 @@ ifeq ($(CFG_SUPPORT_WIFI_SYSDVT), 1)
     endif
 endif
 
-#ifdef OPLUS_FEATURE_WIFI_HARDWARE_POWER
+ifdef OPLUS_FEATURE_WIFI_HARDWARE_POWER
 #CONNECTIVITY.WIFI.HARDWARE.POWER.26106 2023/06/01 , add for wake up package parse
 OPLUS_WIFI_POWER += oplus_wifi_power/oplus_parse_package.o
-#endif /* OPLUS_FEATURE_WIFI_HARDWARE_POWER */
+endif # OPLUS_FEATURE_WIFI_HARDWARE_POWER
 
 # ---------------------------------------------------
 # Service git List
@@ -4530,15 +4530,15 @@ $(MODULE_NAME)-objs  += $(NAN_OBJS)
 $(MODULE_NAME)-objs  += $(NAN_SEC_OBJS)
 $(MODULE_NAME)-objs  += $(EXTRA_CHIPS_OBJS)
 
-#ifdef OPLUS_FEATURE_WIFI_HARDWARE_POWER
+ifdef OPLUS_FEATURE_WIFI_HARDWARE_POWER
 #CONNECTIVITY.WIFI.HARDWARE.POWER.26106 2023/06/01 , add for wake up package parse
 $(MODULE_NAME)-objs  += $(OPLUS_WIFI_POWER)
 ccflags-y += -I$(KO_CODE_PATH)/oplus_wifi_power
-#endif /* OPLUS_FEATURE_WIFI_HARDWARE_POWER */
+endif # OPLUS_FEATURE_WIFI_HARDWARE_POWER
 
-#ifdef OPLUS_FEATURE_WIFI_PWR_LMT
+ifdef OPLUS_FEATURE_WIFI_PWR_LMT
 ccflags-y += -DOPLUS_FEATURE_WIFI_PWR_LMT
-#endif /* OPLUS_FEATURE_WIFI_PWR_LMT */
+endif # OPLUS_FEATURE_WIFI_PWR_LMT
 
 ifneq ($(findstring UT_TEST_MODE,$(MTK_COMBO_CHIP)),)
     include $(KO_CODE_PATH)/test/ut.make
