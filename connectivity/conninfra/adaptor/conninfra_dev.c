@@ -264,6 +264,15 @@ static long conn_adaptor_dev_unlocked_ioctl(struct file *filp, unsigned int cmd,
 	/* Special process for module init command */
 	if (cmd == CONNINFRA_IOCTL_DO_MODULE_INIT) {
 		pr_info("[%s] KO mode", __func__);
+		/*
+		 * conninfra.cfg lives in /vendor/firmware. Loaded with the first
+		 * stage modules, the module init ran before /vendor was mounted
+		 * and the config is missing: the power on then fails to get the
+		 * clock type. Load it now, when conninfra_loader asks for the
+		 * module init, as the built-in driver of 4.14 did.
+		 */
+		if (!conninfra_conf_get_cfg() && conninfra_conf_init())
+			pr_warn("init conf fail\n");
 		return 0;
 	}
 
