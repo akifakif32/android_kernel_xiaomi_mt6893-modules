@@ -70,6 +70,9 @@ else
     $(warning $(MODULE_NAME) is kernel module)
     ifeq ($(CONNAC_VER), 1_0)
 #        obj-m += $(MODULE_NAME).o
+    else
+        # wmt_chrdev_wifi_connac2/3, as BUILD.bazel builds them
+        obj-m += $(MODULE_NAME).o
     endif
 endif
 
