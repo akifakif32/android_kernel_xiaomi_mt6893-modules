@@ -15802,14 +15802,18 @@ wlanoidSetDrvRoamingPolicy(struct ADAPTER *prAdapter,
 			prConnSettings->eConnectionPolicy =
 				CONNECT_BY_SSID_BEST_RSSI;
 			prRoamingFsmInfo->fgIsAggressive = FALSE;
+#if !CFG_ROAMING_POLICY_NO_RESTART
 			/* roaming fsm already started, enable fw roaming */
 			roamingFsmSendStartCmd(prAdapter, ucBssIndex);
+#endif
 		} else if (u4RoamingPoily == ROAMING_MODE_AGGRESSIVE) {
 			prConnSettings->eConnectionPolicy =
 				CONNECT_BY_SSID_BEST_RSSI;
 			prRoamingFsmInfo->fgIsAggressive = TRUE;
+#if !CFG_ROAMING_POLICY_NO_RESTART
 			/* roaming fsm already started, enable fw roaming */
 			roamingFsmSendStartCmd(prAdapter, ucBssIndex);
+#endif
 		} else {
 			roamingFsmSendAbortCmd(prAdapter, ucBssIndex);
 		}

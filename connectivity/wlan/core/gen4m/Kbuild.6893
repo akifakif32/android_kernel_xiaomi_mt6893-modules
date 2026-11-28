@@ -14,3 +14,10 @@ MTK_WIFI_PLAT_ALPS := y
 MODULE_NAME := wlan_drv_gen4m_6893
 
 include $(KO_CODE_PATH)/Kbuild.main
+
+# The soc3_0 firmware of the Xiaomi 11T (t-neptune-main-soc3_0, 2023) takes one
+# ROAMING_EVENT_START per roaming session, as its stock 4.14 driver sent. With
+# the second START of the roaming policy update, it asserts in roaming.c #367
+# (ucFSMIdx < 2) on the next START after an ABORT, so on every switch from one
+# network to another. Kbuild.main resets ccflags-y, so this goes after it.
+ccflags-y += -DCFG_ROAMING_POLICY_NO_RESTART=1

@@ -1288,6 +1288,15 @@
 #define CFG_SUPPORT_ROAMING		1
 #endif
 
+/* Send ROAMING_EVENT_START again when the roaming policy changes while the
+ * firmware already roams (newer firmware takes it as a policy update). Set it
+ * to 1 for firmware that takes one START per roaming session, as the drivers
+ * it shipped with sent.
+ */
+#ifndef CFG_ROAMING_POLICY_NO_RESTART
+#define CFG_ROAMING_POLICY_NO_RESTART	0
+#endif
+
 #if (CFG_SUPPORT_ROAMING == 1)
 
 /* Roaming feature: skip roaming when only one ESSID AP
