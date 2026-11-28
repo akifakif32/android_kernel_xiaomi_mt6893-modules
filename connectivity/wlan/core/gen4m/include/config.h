@@ -1847,6 +1847,15 @@
 #define RUNNING_DUAL_P2P_MODE 4
 #define RUNNING_P2P_DEV_MODE 5
 #define RUNNING_P2P_NO_GROUP_MODE 6
+
+/* P2P interfaces the driver registers at probe (RegP2pMode default). Newer
+ * Wi-Fi HALs create the AP interface on demand. Set RUNNING_P2P_AP_MODE for a
+ * vendor HAL that expects p2p0 and ap0 to exist from Wi-Fi on, as its 4.14
+ * driver set them up.
+ */
+#ifndef CFG_REG_P2P_MODE_DEFAULT
+#define CFG_REG_P2P_MODE_DEFAULT	RUNNING_P2P_NO_GROUP_MODE
+#endif
 #define RUNNING_P2P_MODE_NUM 7
 
 #ifdef CFG_DRIVER_INITIAL_RUNNING_MODE

@@ -21,3 +21,10 @@ include $(KO_CODE_PATH)/Kbuild.main
 # (ucFSMIdx < 2) on the next START after an ABORT, so on every switch from one
 # network to another. Kbuild.main resets ccflags-y, so this goes after it.
 ccflags-y += -DCFG_ROAMING_POLICY_NO_RESTART=1
+
+# The Wi-Fi HAL of the Xiaomi 11T (libwifi-hal-mtk) expects ap0 to exist from
+# Wi-Fi on: the 4.14 wmt_cdev_wifi switched to RUNNING_P2P_AP_MODE (p2p0 + ap0)
+# when the HAL set the STA mode. 6.12 registers p2p0 + p2p1 at probe and adds
+# ap0 on demand, which this HAL does not list: it then sets the country code
+# on a null interface and crashes on the first hotspot start.
+ccflags-y += -DCFG_REG_P2P_MODE_DEFAULT=RUNNING_P2P_AP_MODE
