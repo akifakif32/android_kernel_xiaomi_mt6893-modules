@@ -1853,6 +1853,13 @@
  * vendor HAL that expects p2p0 and ap0 to exist from Wi-Fi on, as its 4.14
  * driver set them up.
  */
+/* Give OMAC0 to a STA or P2P BSS only when no other OMAC is free, keeping it
+ * for MBSS (see cnmGetBssInfoAndInit()).
+ */
+#ifndef CFG_RESERVE_OMAC0_FOR_MBSS
+#define CFG_RESERVE_OMAC0_FOR_MBSS	0
+#endif
+
 #ifndef CFG_REG_P2P_MODE_DEFAULT
 #define CFG_REG_P2P_MODE_DEFAULT	RUNNING_P2P_NO_GROUP_MODE
 #endif

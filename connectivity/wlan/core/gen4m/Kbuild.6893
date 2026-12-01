@@ -28,3 +28,9 @@ ccflags-y += -DCFG_ROAMING_POLICY_NO_RESTART=1
 # ap0 on demand, which this HAL does not list: it then sets the country code
 # on a null interface and crashes on the first hotspot start.
 ccflags-y += -DCFG_REG_P2P_MODE_DEFAULT=RUNNING_P2P_AP_MODE
+
+# The 4.14 driver of the soc3_0 firmware kept OMAC0 for MBSS, so a STA got
+# OMAC1. When a 2.4 GHz hotspot enables DBDC, the firmware puts it on HW band 0
+# and moves a 5 GHz STA to band 1 (4.14 GET_CNM: STA OMAC1 on band 1). A STA
+# on OMAC0 lost all traffic there.
+ccflags-y += -DCFG_RESERVE_OMAC0_FOR_MBSS=1

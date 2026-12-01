@@ -2177,6 +2177,12 @@ struct BSS_INFO *cnmGetBssInfoAndInit(struct ADAPTER *prAdapter,
 		goto omac_choosed;
 	}
 
+#if CFG_RESERVE_OMAC0_FOR_MBSS
+	/* Keep OMAC0 for MBSS, as drivers before 6.12 did */
+	if (eNetworkType != NETWORK_TYPE_MBSS)
+		ucOwnMacIdx = 1;
+#endif
+
 	/* Find available HW set  with the order 1,2,..*/
 	do {
 		for (ucBssIndex = prWifiVar->ucBssIdStartValue;
@@ -2197,8 +2203,24 @@ struct BSS_INFO *cnmGetBssInfoAndInit(struct ADAPTER *prAdapter,
 		}
 	} while (++ucOwnMacIdx < prAdapter->ucHwBssIdNum);
 
-	if (ucOwnMacIdx >= prAdapter->ucHwBssIdNum)
+	if (ucOwnMacIdx >= prAdapter->ucHwBssIdNum) {
+#if CFG_RESERVE_OMAC0_FOR_MBSS
+		/* No other OMAC left: use OMAC0 if no BSS has it */
+		for (ucBssIndex = prWifiVar->ucBssIdStartValue;
+		     ucBssIndex < prAdapter->ucSwBssIdNum;
+		     ucBssIndex++) {
+			prBssInfo = prAdapter->aprBssInfo[ucBssIndex];
+			if (prBssInfo && prBssInfo->fgIsInUse &&
+			    prBssInfo->ucOwnMacIndex == 0)
+				break;
+		}
+		if (ucBssIndex >= prAdapter->ucSwBssIdNum) {
+			ucOwnMacIdx = 0;
+			goto omac_choosed;
+		}
+#endif
 		return NULL;
+	}
 
 omac_choosed:
 
