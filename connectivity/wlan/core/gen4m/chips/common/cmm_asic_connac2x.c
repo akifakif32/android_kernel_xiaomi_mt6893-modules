@@ -2065,6 +2065,16 @@ void asicConnac2xRxGetRxv(struct SW_RFB *prRetSwRfb, uint32_t *prRxV)
 
 	/* P-RXV0[32:63] in RXD Group3 */
 	prRxV[1] = CONNAC2X_HAL_RX_VECTOR_GET_RX_VECTOR(prGroup3, 1);
+
+	/*
+	 * C-B-0 of the C-RXV in RXD Group5. soc3_0 (MT6893) has no RX mode, BW,
+	 * GI or STBC in its group 3 P-RXV: the stock 4.14 driver read them from
+	 * here (u4RxVector1). See connac2x_get_rx_rate_info_crxv().
+	 */
+	if ((prRetSwRfb->ucGroupVLD & BIT(RX_GROUP_VLD_5)) &&
+	    prRetSwRfb->prRxStatusGroup5)
+		prRxV[2] = CONNAC2X_HAL_RX_VECTOR_GET_RX_VECTOR(
+				prRetSwRfb->prRxStatusGroup5, 0);
 }
 
 void asicConnac2xRxProcessRxvforMSP(struct ADAPTER *prAdapter,

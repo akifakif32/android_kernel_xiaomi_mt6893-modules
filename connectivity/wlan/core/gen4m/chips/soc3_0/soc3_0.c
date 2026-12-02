@@ -1134,7 +1134,8 @@ struct CHIP_DBG_OPS soc3_0_debug_ops = {
 	.show_stat_info = connac2x_show_stat_info,
 	.show_wfdma_dbg_probe_info = soc3_0_show_wfdma_dbg_probe_info,
 #if CFG_SUPPORT_LINK_QUALITY_MONITOR
-	.get_rx_rate_info = connac2x_get_rx_rate_info,
+	/* RX mode is in the C-RXV (group 5) on soc3_0, as on 4.14 */
+	.get_rx_rate_info = connac2x_get_rx_rate_info_crxv,
 #endif
 	.show_mcu_debug_info = NULL,
 	.dumpwfsyscpupcr = connac2x_DumpWfsyscpupcr,

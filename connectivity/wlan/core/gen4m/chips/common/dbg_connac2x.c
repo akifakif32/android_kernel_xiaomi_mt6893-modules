@@ -4287,6 +4287,68 @@ int connac2x_get_rx_rate_info(const uint32_t *prRxV,
 
 	return 0;
 }
+
+/*
+ * RX rate of soc3_0 (MT6893), as its stock 4.14 driver decoded it: rate and
+ * NSTS from P-RXV1 (group 3), RX mode, bandwidth, GI and STBC from C-B-0 of
+ * the C-RXV (group 5). connac2x_get_rx_rate_info() reads them from the
+ * modified P-RXV of later chips, where these bits are 0 here: every OFDM
+ * rate then looked like CCK ("rate error for CCK: 13" for 36 Mbps) and the
+ * RX link speed was never known.
+ */
+int connac2x_get_rx_rate_info_crxv(const uint32_t *prRxV,
+		struct RxRateInfo *prRxRateInfo)
+{
+	uint32_t rxmode = 0, rate = 0, frmode = 0, sgi = 0, nsts = 0;
+	uint32_t stbc = 0, nss = 0;
+
+	if (!prRxRateInfo || !prRxV)
+		return -1;
+
+	/* no group 5 in this record */
+	if (prRxV[2] == 0)
+		return -1;
+
+	/* P-RXV1 */
+	rate = (prRxV[0] & CONNAC2X_RX_VT_RX_RATE_MASK)
+				>> CONNAC2X_RX_VT_RX_RATE_OFFSET;
+	nsts = (prRxV[0] & CONNAC2X_RX_VT_NSTS_MASK)
+				>> CONNAC2X_RX_VT_NSTS_OFFSET;
+
+	/* C-B-0 */
+	rxmode = (prRxV[2] & CONNAC2X_RX_VT_RX_MODE_MASK)
+				>> CONNAC2X_RX_VT_RX_MODE_OFFSET;
+	frmode = (prRxV[2] & CONNAC2X_RX_VT_FR_MODE_MASK)
+				>> CONNAC2X_RX_VT_FR_MODE_OFFSET;
+	sgi = (prRxV[2] & CONNAC2X_RX_VT_SHORT_GI_MASK)
+				>> CONNAC2X_RX_VT_SHORT_GI_OFFSET;
+	stbc = (prRxV[2] & CONNAC2X_RX_VT_STBC_MASK)
+				>> CONNAC2X_RX_VT_STBC_OFFSET;
+
+	/* NSTS comes from the RX report: always plus one (4.14) */
+	nsts += 1;
+	if (nsts == 1)
+		nss = nsts;
+	else
+		nss = stbc ? (nsts >> 1) : nsts;
+
+	if (frmode >= 4) {
+		DBGLOG(SW4, ERROR, "frmode error: %u\n", frmode);
+		return -1;
+	}
+
+	prRxRateInfo->u4Rate = rate;
+	prRxRateInfo->u4Nss = nss;
+	prRxRateInfo->u4Mode = rxmode;
+	prRxRateInfo->u4Bw = frmode;
+	prRxRateInfo->u4Gi = sgi;
+
+	DBGLOG(SW4, TRACE,
+		   "rxmode=[%u], rate=[%u], bw=[%u], sgi=[%u], nss=[%u]\n",
+		   rxmode, rate, frmode, sgi, nss);
+
+	return 0;
+}
 #endif
 
 #endif /* CFG_SUPPORT_CONNAC2X */

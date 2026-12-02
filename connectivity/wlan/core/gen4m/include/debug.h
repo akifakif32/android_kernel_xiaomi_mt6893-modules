@@ -1203,6 +1203,9 @@ void connac2x_DumpCrRange(
 int connac2x_get_rx_rate_info(
 	const uint32_t *prRxV,
 	struct RxRateInfo *prRxRateInfo);
+int connac2x_get_rx_rate_info_crxv(
+	const uint32_t *prRxV,
+	struct RxRateInfo *prRxRateInfo);
 #endif
 #endif /* CFG_SUPPORT_CONNAC2X == 1 */
 
