@@ -35,9 +35,10 @@ ccflags-y += -DCFG_REG_P2P_MODE_DEFAULT=RUNNING_P2P_AP_MODE
 # on OMAC0 lost all traffic there.
 ccflags-y += -DCFG_RESERVE_OMAC0_FOR_MBSS=1
 
-# Default driver log mask: ERROR | WARN | STATE | EVENT (0x0F), as MTK's own
-# Makefile.ce. DBG_LOG_LEVEL_DEFAULT also has INFO and DEBUG, which log every
-# TX command, link quality sample and power-own change (~1500 lines in the
-# first 2.5 minutes, none on the stock 4.14 kernel). Raise it at run time
-# through /proc/net/wlan/dbgLevel when debugging.
-ccflags-y += -DCFG_DEFAULT_DBG_LEVEL=0x0F
+# Default driver log mask: ERROR only (0x01), the DBG_LOG_LEVEL_DEFAULT of
+# the stock 4.14 driver. The 6.12 default also has WARN, STATE, EVENT, INFO
+# and DEBUG, which log every TX command, link quality sample and power-own
+# change; even ERROR | WARN | STATE | EVENT, as MTK's Makefile.ce, still put a
+# "last Rx link speed" warning on most station queries, which 4.14 never
+# printed. Raise it at run time through /proc/net/wlan/dbgLevel when debugging.
+ccflags-y += -DCFG_DEFAULT_DBG_LEVEL=0x01
