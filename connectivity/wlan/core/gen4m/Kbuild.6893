@@ -34,3 +34,10 @@ ccflags-y += -DCFG_REG_P2P_MODE_DEFAULT=RUNNING_P2P_AP_MODE
 # and moves a 5 GHz STA to band 1 (4.14 GET_CNM: STA OMAC1 on band 1). A STA
 # on OMAC0 lost all traffic there.
 ccflags-y += -DCFG_RESERVE_OMAC0_FOR_MBSS=1
+
+# Default driver log mask: ERROR | WARN | STATE | EVENT (0x0F), as MTK's own
+# Makefile.ce. DBG_LOG_LEVEL_DEFAULT also has INFO and DEBUG, which log every
+# TX command, link quality sample and power-own change (~1500 lines in the
+# first 2.5 minutes, none on the stock 4.14 kernel). Raise it at run time
+# through /proc/net/wlan/dbgLevel when debugging.
+ccflags-y += -DCFG_DEFAULT_DBG_LEVEL=0x0F
