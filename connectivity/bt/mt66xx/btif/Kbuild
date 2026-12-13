@@ -1,3 +1,5 @@
+# Find the connectivity directory from this file, wherever the modules sit.
+BTIF_CONN_PATH := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/../../..)
 ###############################################################################
 # Bluetooth character device driver
 
@@ -150,9 +152,9 @@ ccflags-y += -D CONFIG_MP_WAKEUP_SOURCE_SYSFS_STAT=1
 # ---------------------------------------------------
 # Include Path
 # ---------------------------------------------------
-CONN_INFRA_SRC := $(TOP)/vendor/mediatek/kernel_modules/connectivity/conninfra
-CONNFEM_SRC := $(TOP)/vendor/mediatek/kernel_modules/connectivity/connfem
-WMT_SRC := $(TOP)/vendor/mediatek/kernel_modules/connectivity/common
+CONN_INFRA_SRC := $(BTIF_CONN_PATH)/conninfra
+CONNFEM_SRC := $(BTIF_CONN_PATH)/connfem
+WMT_SRC := $(BTIF_CONN_PATH)/common
 BTIF_SRC := $(DEVICE_MODULES_PATH)/drivers/misc/mediatek/btif
 ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/connectivity/common
 ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/mt-plat/
