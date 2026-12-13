@@ -10,13 +10,7 @@ else
 	CONNINFRA_COCLOCK_SUPPORT := n
 endif
 
-MODULE_PWD=../vendor/mediatek/kernel_modules/connectivity/conninfra
+MODULE_PWD := $(CURDIR)
 
 modules modules_install clean:
 	$(MAKE) -C $(KERNEL_SRC) M=$(MODULE_PWD) $(KBUILD_OPTIONS) EXTRA_CFLAGS="$(EXTRA_CFLAGS)" KBUILD_EXTRA_SYMBOLS="$(EXTRA_SYMBOLS)" CFG_CONNINFRA_COCLOCK_SUPPORT="$(CONNINFRA_COCLOCK_SUPPORT)" $(@)
-
-ifneq ($(MODULE_PWD), $(M))
-	mkdir -p $(O)/$(M)
-	cp -p -f $(O)/$(MODULE_PWD)/Module.symvers $(O)/$(M)/Module.symvers
-	cp -p -f $(O)/$(MODULE_PWD)/*.ko $(O)/$(M)
-endif
