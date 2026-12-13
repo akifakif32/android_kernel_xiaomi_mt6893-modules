@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-2.0
+#
+# The external modules are built next to their sources
+#
+*.a
+*.ko
+*.mod
+*.mod.c
+*.o
+*.order
+*.symvers
+.*.cmd
+.*.d
+.module-common.o
+.tmp_versions/
