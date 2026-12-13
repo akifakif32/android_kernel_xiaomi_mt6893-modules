@@ -1,4 +1,10 @@
 KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
+# MT6893 has the Mali r49p1 driver of mali_avalon, with its own platform code.
+ifeq ($(MTK_PLATFORM_VERSION),mt6893)
+obj-m += gpu_mali/mali_avalon/mali-r49p1/drivers/base/arm/memory_group_manager/
+obj-m += gpu_mali/mali_avalon/mali-r49p1/drivers/base/arm/protected_memory_allocator/
+obj-m += gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/
+else
 
 ifneq (,$(filter $(CONFIG_MTK_GPU_MT6768_SUPPORT),y m))
 ifneq ($(wildcard $(KO_CODE_PATH)/mt6768),)
@@ -24,6 +30,7 @@ ifneq ($(wildcard $(KO_CODE_PATH)/mt6993),)
 endif
 ifneq ($(wildcard $(KO_CODE_PATH)/mt6895),)
         obj-m += mt6895/
+endif
 endif
 endif
 endif
