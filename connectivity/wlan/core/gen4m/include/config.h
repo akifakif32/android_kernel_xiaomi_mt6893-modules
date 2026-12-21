@@ -1865,6 +1865,14 @@
 #endif
 #define RUNNING_P2P_MODE_NUM 7
 
+/* Let broadcast ARP requests for our own IP address reach the host in suspend
+ * mode (screen off), on firmware that drops every broadcast there and never
+ * runs its own ARP offload (see wlanSetSuspendMode()).
+ */
+#ifndef CFG_SUSPEND_PASS_OWN_ARP
+#define CFG_SUSPEND_PASS_OWN_ARP	0
+#endif
+
 #ifdef CFG_DRIVER_INITIAL_RUNNING_MODE
 #define DEFAULT_RUNNING_P2P_MODE (CFG_DRIVER_INITIAL_RUNNING_MODE)
 #else

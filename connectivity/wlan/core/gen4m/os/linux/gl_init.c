@@ -6467,6 +6467,15 @@ void wlanSetSuspendMode(struct GLUE_INFO *prGlueInfo,
 
 	prGlueInfo->prAdapter->fgIsInSuspendMode = fgEnable;
 
+#if CFG_SUSPEND_PASS_OWN_ARP
+	/* The firmware reads the mode when it sets up its suspend filters, so
+	 * it has to be there before the suspend command.
+	 */
+	aisSendChipConfigCmd(prGlueInfo->prAdapter, fgEnable ?
+		(uint8_t *)"pktDropFilterMode 1" :
+		(uint8_t *)"pktDropFilterMode 0", TRUE);
+#endif
+
 	for (u4Idx = 0; u4Idx < KAL_AIS_NUM; u4Idx++) {
 		prDev = wlanGetAisNetDev(prGlueInfo, u4Idx);
 		if (!prDev)

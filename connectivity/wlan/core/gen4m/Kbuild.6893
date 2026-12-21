@@ -35,6 +35,12 @@ ccflags-y += -DCFG_REG_P2P_MODE_DEFAULT=RUNNING_P2P_AP_MODE
 # on OMAC0 lost all traffic there.
 ccflags-y += -DCFG_RESERVE_OMAC0_FOR_MBSS=1
 
+# In suspend mode (screen off) the soc3_0 firmware dropped the broadcast ARP
+# requests for the phone's own address, so no other device on the LAN could
+# open a connection to it. With pktDropFilterMode 1 its ARP filter hands over
+# those requests only, and the other broadcasts stay in the chip.
+ccflags-y += -DCFG_SUSPEND_PASS_OWN_ARP=1
+
 # Default driver log mask: ERROR only (0x01), the DBG_LOG_LEVEL_DEFAULT of
 # the stock 4.14 driver. The 6.12 default also has WARN, STATE, EVENT, INFO
 # and DEBUG, which log every TX command, link quality sample and power-own
